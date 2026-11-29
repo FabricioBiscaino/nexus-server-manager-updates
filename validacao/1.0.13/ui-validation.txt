@@ -1,0 +1,4 @@
+Native window startup observed as Nexus Server Manager v1.0.13.
+Window activation failed twice with: failed to activate captured window.
+Visual interaction verification was not completed; source and compiled XAML were checked.
+The isolated test process was closed; the user installation was not modified.

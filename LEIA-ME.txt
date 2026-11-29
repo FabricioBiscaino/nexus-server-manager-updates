@@ -1,0 +1,20 @@
+Nexus Server Manager 1.0.16
+
+Compile com Compilar.cmd e gere a distribuicao limpa com Empacotar.cmd.
+Os pacotes e assemblies de referencia necessarios ja estao incluidos.
+Requer Windows de 64 bits e .NET Framework 4.7.2 ou superior.
+
+Licenca propria em LICENSE. Avisos de componentes em THIRD-PARTY-NOTICES.txt.
+O programa distribuido inclui esses avisos em AVISOS.txt.
+
+Consulte ATUALIZACOES.md para os dois repositorios de publicacao, migracao,
+atualizacoes, recuperacao e testes.
+
+Novos plugins usam Nexus.Plugins desde a 1.0.12. Consulte PLUGINS.md.
+O modelo em plugin-template gera plugins localmente a partir de jogo.json.
+
+Interface 1.0.16: Inicio com inicializacao e atualizacoes; Visao geral com ajustes
+do servidor; Automacao com agenda e alertas. Clique com o botao direito na linha
+do servidor para editar configuracoes ou excluir com confirmacao.
+Instalacao ou importacao pelo botao Novo servidor.
+O card Inicializacao e atualizacoes acomoda as cinco opcoes sem barra de rolagem.

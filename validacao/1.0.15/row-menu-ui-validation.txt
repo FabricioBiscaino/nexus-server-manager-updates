@@ -1,0 +1,17 @@
+Nexus 1.0.15 - native UI checks in an isolated asInvoker build.
+Only the elevation manifest and registry prefix differ from the production build.
+
+PASS Home has one Startup and updates card containing the five existing startup/update/backup switches.
+PASS Right-clicking instance 2 while instance 1 was selected selects instance 2 and opens Edit settings / Delete server.
+PASS Context Edit settings opens the existing editor with ID 2 and the correct instance name.
+PASS Right-clicking instance 1 while instance 2 was selected targets instance 1 for deletion.
+PASS The delete confirmation names instance 1 and ID 1, explains file removal, and defaults to No.
+PASS Clicking No closes the confirmation and both fixture server directories/configuration files remain.
+PASS Overview shows the existing CPU/RAM/disk/player meters and the moved Server adjustments card.
+PASS The Overview selector switches to instance 2 and updates the card context.
+PASS Automation shows only scheduled restarts and Discord alerts; startup/update controls are absent.
+PASS Returning Home retains instance 2 as the selected server.
+PASS Turning off Backup on start in Home changes instance 2 from 1 to 0; instance 1 remains 0.
+
+No actual deletion was confirmed; no real game server was installed or started.
+User installations were not modified, and only the isolated test process was closed.

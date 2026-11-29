@@ -1,0 +1,17 @@
+PASS new SDK compiles and loads through the actual plugin loader
+PASS Nexus plugin metadata is accepted by the host
+PASS legacy namespace still loads
+PASS namespace-only migration keeps old SDK references working
+PASS Nexus namespace has priority when both forms exist
+PASS modern constructor receives a live configuration adapter
+PASS legacy constructor retains the original configuration object
+PASS all configuration fields forward reads and writes without copying user data
+PASS metadata loading preserves null configuration
+Classe de plugin não encontrada. Use Nexus.Plugins.Wrong.
+PASS missing namespace reports the new format clearly
+Construtor no tipo 'Nexus.Plugins.BadCtor' não encontrado.
+PASS unsupported constructor is rejected without breaking other plugins
+PASS generated template uses only Nexus SDK names and loads
+PASS generated template still blocks placeholder App ID before downloading
+PASS existing Dragonwilds catalog plugin loads unchanged
+RESULT: 14 SDK checks passed.

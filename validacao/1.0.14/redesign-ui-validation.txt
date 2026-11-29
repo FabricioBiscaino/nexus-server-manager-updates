@@ -1,0 +1,18 @@
+Nexus 1.0.14 - native UI checks in an isolated asInvoker build.
+Only test-copy elevation manifest and registry prefix differ from the production build.
+
+PASS Home shows library, console/events and selected-server adjustments side by side.
+PASS Automation opens from the left navigation and has its own active state/title.
+PASS The Automation selector switches between two fictitious server instances.
+PASS Enabling Backup on start for instance 2 writes backuponstart="1" only to instance 2; instance 1 stays "0".
+PASS Returning Home keeps instance 2 selected and its name appears in Adjustments.
+PASS There is one global New server entry; the old empty-state create button and sidebar suggestion card are absent.
+PASS New server exposes Import existing; opening it closes the installation flyout.
+PASS The revised import form opens on the right with game, name, directory and progress fields.
+PASS Home remains usable at 1180x820; the adjustments pane scrolls at this size.
+PASS Empty installation shows the empty-state message with no duplicate create button.
+PASS Adjustments and Automation rules are disabled without a selected server.
+PASS The New server entry works from Automation too.
+
+No real game servers were installed/started or user installations modified.
+Only the isolated test process was closed at the end.

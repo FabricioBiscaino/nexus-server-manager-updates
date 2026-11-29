@@ -1,0 +1,16 @@
+{
+  "codigo": "MeuJogo",
+  "nome": "Meu Jogo - Servidor Dedicado",
+  "autor": "ElorinDev",
+  "versao": "1.0.0",
+  "steamAppId": "0",
+  "executavel": "MeuServidor.exe",
+  "porta": 7777,
+  "portaConsulta": 7778,
+  "maxJogadores": 16,
+  "mapa": "world",
+  "parametros": "-port={porta} -queryport={consulta}",
+  "loginAnonimo": true,
+  "capturarConsole": true,
+  "comandoParar": "quit"
+}
