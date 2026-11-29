@@ -1,0 +1,127 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Threading.Tasks;
+using Nexus;
+using Nexus.Engine;
+
+// Modelo original para o SDK de plugins do Nexus 1.0.12 ou superior.
+namespace Nexus.Plugins
+{
+    public class __CODIGO__ : SteamCmdAgent
+    {
+        // Estes valores sao preenchidos automaticamente pelo jogo.json.
+        public Plugin Plugin = new Plugin
+        {
+            name = __PLUGIN_NOME__,
+            author = __AUTOR__,
+            description = "Plugin personalizado criado para o Nexus Server Manager.",
+            version = __VERSAO__,
+            url = "https://github.com/ElorinDev/nexus-server-manager",
+            color = "#9675E8"
+        };
+
+        private readonly ServerConfig data;
+        public __CODIGO__(ServerConfig serverData) : base(serverData) { data = serverData; }
+
+        public override string AppId { get { return __APPID__; } }
+        public override string StartPath { get { return __EXECUTAVEL__; } }
+        public override bool loginAnonymous { get { return __ANONIMO__; } }
+        public string FullName = __NOME__;
+        public string Port = __PORTA__;
+        public string QueryPort = __CONSULTA__;
+        public string Maxplayers = __JOGADORES__;
+        public string Defaultmap = __MAPA__;
+        public string Additional = __PARAMETROS__;
+        public int PortIncrements = 1;
+        public bool AllowsEmbedConsole = __CONSOLE__;
+        public object QueryMethod = null;
+        private const string StopCommand = __PARAR__;
+
+        private bool Configured()
+        {
+            uint id;
+            if (!uint.TryParse(AppId, out id) || id == 0)
+            {
+                Error = "Preencha steamAppId em jogo.json com o App ID do servidor dedicado e gere o plugin novamente.";
+                return false;
+            }
+            return true;
+        }
+
+        public new async Task<Process> Install()
+        {
+            if (!Configured()) return null;
+            return await base.Install();
+        }
+
+        public new async Task<Process> Update(bool validate = false, string custom = null)
+        {
+            if (!Configured()) return null;
+            return await base.Update(validate, custom);
+        }
+
+        // Adapte este metodo se o jogo exigir a criacao de um INI, XML ou outro arquivo.
+        // O modelo nao inventa arquivos de configuracao que possam estar errados para o jogo.
+        public void CreateServerCFG() { }
+
+        public Task<Process> Start()
+        {
+            Error = null;
+            try
+            {
+                if (data == null) throw new InvalidOperationException("Nenhum servidor foi selecionado.");
+                string root = Path.GetFullPath(ServerPath.GetServerFiles(data.ServerID));
+                string executable = Path.GetFullPath(Path.Combine(root, StartPath));
+                if (!executable.StartsWith(root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("O executavel deve ficar dentro da pasta do servidor.");
+                if (!File.Exists(executable)) throw new FileNotFoundException("Executavel do servidor nao encontrado.", executable);
+                string arguments = (data.ServerParam ?? Additional ?? "")
+                    .Replace("{porta}", data.ServerPort ?? Port)
+                    .Replace("{consulta}", data.ServerQueryPort ?? QueryPort);
+                var process = new Process
+                {
+                    StartInfo = new ProcessStartInfo
+                    {
+                        FileName = executable,
+                        WorkingDirectory = root,
+                        Arguments = arguments,
+                        UseShellExecute = false,
+                        CreateNoWindow = AllowsEmbedConsole,
+                        WindowStyle = ProcessWindowStyle.Hidden,
+                        RedirectStandardInput = AllowsEmbedConsole,
+                        RedirectStandardOutput = AllowsEmbedConsole,
+                        RedirectStandardError = AllowsEmbedConsole
+                    },
+                    EnableRaisingEvents = true
+                };
+                if (AllowsEmbedConsole)
+                {
+                    var console = new ServerConsole(data.ServerID);
+                    process.OutputDataReceived += console.AddOutput;
+                    process.ErrorDataReceived += console.AddOutput;
+                }
+                if (!process.Start()) throw new InvalidOperationException("Nao foi possivel iniciar o servidor.");
+                if (AllowsEmbedConsole) { process.BeginOutputReadLine(); process.BeginErrorReadLine(); }
+                return Task.FromResult(process);
+            }
+            catch (Exception error) { Error = error.Message; return Task.FromResult<Process>(null); }
+        }
+
+        public async Task Stop(Process process)
+        {
+            if (process == null || process.HasExited) return;
+            try
+            {
+                if (AllowsEmbedConsole && !string.IsNullOrWhiteSpace(StopCommand))
+                {
+                    await process.StandardInput.WriteLineAsync(StopCommand);
+                    await process.StandardInput.FlushAsync();
+                }
+                else process.CloseMainWindow();
+            }
+            catch (Exception error) { Notice = "Parada normal indisponivel: " + error.Message; }
+            // O Nexus acompanha o encerramento e aplica seu tratamento padrao se necessario.
+        }
+    }
+}

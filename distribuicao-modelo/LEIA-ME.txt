@@ -1,0 +1,37 @@
+NEXUS SERVER MANAGER {VERSAO}
+
+Extraia os cinco arquivos para uma pasta e execute NexusServerManager.exe.
+Requer Windows de 64 bits e .NET Framework 4.7.2 ou superior.
+
+Na tela Inicio ficam a biblioteca, o console e Inicializacao e atualizacoes.
+As cinco opcoes desse card ficam visiveis sem barra de rolagem.
+Visao geral inclui os ajustes do servidor selecionado. Automacao reune a agenda
+de reinicios e os alertas. Na biblioteca, clique com o botao direito na linha
+para editar as configuracoes ou excluir o servidor com confirmacao.
+O botao Novo servidor concentra a instalacao e a opcao Importar existente.
+
+Na primeira abertura, o Nexus cria as pastas de dados e extrai os componentes
+embutidos. SteamCMD e baixado quando um jogo precisar dele. As pastas criadas
+durante o uso fazem parte da instalacao e devem ser preservadas.
+
+Para atualizar uma instalacao existente, pare os servidores, feche o Nexus
+e copie os arquivos deste pacote para a pasta que ja utiliza. Preserve as
+pastas servers, configs, plugins, backups, logs, .nexus-updates e .nexus-plugins.
+
+Proximas atualizacoes: Ajuda > Atualizacoes do Nexus. A verificacao e automatica
+ao abrir essa janela; um aviso informa quando o programa ja esta atualizado.
+Repositorio: https://github.com/ElorinDev/nexus-server-manager
+
+Jogos adicionais: Plugins > Baixar plugins. Instale o plugin desejado e depois
+abra Novo servidor. Nessa tela, use Verificar novidades para consultar atualizacoes
+dos plugins. Copias anteriores ficam em .nexus-plugins/history.
+
+Avisos e licencas: AVISOS.txt e LICENSE.txt.
+
+MIGRACAO DO ATUALIZADOR
+
+Quem utiliza a 1.0.10 ou anterior deve instalar este ZIP uma vez, preservando
+as pastas de dados. O antigo repositorio tecnico agora e privado.
+Da 1.0.11 em diante, o Nexus consulta um pequeno feed publico e baixa o mesmo
+ZIP do software oferecido na pagina principal. Nao e preciso entrar no GitHub.
+O codigo-fonte e os arquivos tecnicos ficam no repositorio privado.

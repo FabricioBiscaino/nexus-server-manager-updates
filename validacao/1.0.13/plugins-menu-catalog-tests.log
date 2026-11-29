@@ -1,0 +1,29 @@
+PASS valid manifest
+PASS external package URL rejected
+PASS entry point traversal rejected
+PASS duplicate plugin rejected
+PASS initial state
+PASS running servers block installation
+PASS bad hash or size rejected
+PASS minimum Nexus version enforced
+PASS invalid ZIP: Fixture.cs/Fixture.cs
+PASS invalid ZIP: Fixture.cs/LICENSE.txt
+PASS invalid ZIP: Fixture.cs/Fixture.cs,Fixture.cs/LICENSE.txt,Fixture.cs/../outside.txt
+PASS invalid ZIP: Other.cs/Fixture.cs,Other.cs/LICENSE.txt
+PASS invalid ZIP: Fixture.cs/Fixture.cs,Fixture.cs/LICENSE.txt,Fixture.cs/tool.exe
+PASS invalid ZIP: Fixture.cs/Fixture.cs,Fixture.cs/LICENSE.txt,Fixture.cs/license.TXT
+PASS invalid ZIP: Fixture.cs/Fixture.cs,Fixture.cs/LICENSE.txt,Fixture.cs/CON.txt
+PASS failed compilation rejects package
+PASS failed install leaves no plugin
+PASS cancellation preserves installation
+PASS state rechecked before commit
+PASS original retained after rejected commit
+PASS install and receipt
+PASS custom files preserved
+PASS world untouched
+PASS original backed up
+PASS independent plugin update detected
+PASS update installed
+PASS local edits detected
+PASS staging cleaned
+RESULT: 28 checks passed.

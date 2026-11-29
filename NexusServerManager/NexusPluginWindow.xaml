@@ -1,0 +1,48 @@
+<mah:MetroWindow x:Class="WindowsGSM.NexusPluginWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+ xmlns:nexus="clr-namespace:WindowsGSM"
+ Title="Baixar plugins" Width="900" Height="650" MinWidth="760" MinHeight="580"
+ WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="#0C111D" Foreground="#E8ECF5"
+ WindowTitleBrush="#0C111D" TitleForeground="#8795AD" Closing="OnClosing">
+ <Grid Margin="24">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,20">
+   <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="Verificar novidades" Height="36" Padding="12,5" Style="{StaticResource Nexus.Button}" nexus:NexusUI.Icon="{StaticResource Nexus.Icon.Restart}" Click="Refresh_Click"/>
+   <StackPanel><TextBlock Text="Baixar plugins" FontSize="24" FontWeight="SemiBold"/>
+    <TextBlock Text="Instale os plugins que você usa e acompanhe novas versões." Foreground="#8795AD" Margin="0,7,15,0"/></StackPanel>
+  </DockPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="1.05*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+   <Border Background="#151C2B" BorderBrush="#273247" BorderThickness="1" CornerRadius="12" Padding="10">
+    <ListBox x:Name="PluginList" Background="Transparent" BorderThickness="0" SelectionChanged="SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+     <ListBox.ItemTemplate><DataTemplate><StackPanel Margin="8,10">
+      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="#E8ECF5" TextWrapping="Wrap"/>
+      <TextBlock Text="{Binding Version, StringFormat=Versão {0}}" Foreground="#A997D4" Margin="0,6,0,0" FontSize="11"/>
+     </StackPanel></DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+   </Border>
+   <Border Grid.Column="2" Background="#151C2B" BorderBrush="#273247" BorderThickness="1" CornerRadius="12" Padding="18">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+     <TextBlock x:Name="NameLabel" Text="Selecione um jogo" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+     <TextBlock x:Name="VersionLabel" Foreground="#A997D4" Margin="0,8,0,0" TextWrapping="Wrap"/>
+     <TextBlock x:Name="StateLabel" Foreground="#76DAB8" Margin="0,14,0,0" TextWrapping="Wrap"/>
+     <TextBlock x:Name="DescriptionLabel" Foreground="#B5C2D8" Margin="0,18,0,0" TextWrapping="Wrap"/>
+     <TextBlock x:Name="NotesLabel" Foreground="#B5C2D8" Margin="0,14,0,0" TextWrapping="Wrap"/>
+     <TextBlock x:Name="AuthorLabel" Foreground="#8795AD" FontSize="11" Margin="0,18,0,0" TextWrapping="Wrap"/>
+    </StackPanel></ScrollViewer>
+   </Border>
+  </Grid>
+  <StackPanel Grid.Row="2" Margin="0,16,0,14">
+   <mah:MetroProgressBar x:Name="ProgressBar" IsIndeterminate="True" Height="3" Visibility="Collapsed" Margin="0,0,0,10"/>
+   <TextBlock x:Name="StatusLabel" Text="Consultando o catálogo…" Foreground="#A6B5CD" TextWrapping="Wrap"/>
+   <TextBlock Text="O plugin adiciona suporte ao jogo. Os arquivos do servidor são baixados em Novo servidor." Foreground="#71829D" FontSize="11" Margin="0,7,0,0" TextWrapping="Wrap"/>
+  </StackPanel>
+  <DockPanel Grid.Row="3">
+   <Button x:Name="InstallButton" DockPanel.Dock="Right" Content="Instalar plugin" Height="36" Padding="14,5" Style="{StaticResource Nexus.Primary}" nexus:NexusUI.Icon="{StaticResource Nexus.Icon.Install}" Click="Install_Click" IsEnabled="False"/>
+   <Button x:Name="CancelButton" DockPanel.Dock="Right" Content="Cancelar" Height="36" Padding="12,5" Margin="0,0,10,0" Style="{StaticResource Nexus.Button}" Click="Cancel_Click" Visibility="Collapsed"/>
+   <TextBlock Text="Cópias anteriores: .nexus-plugins/history" VerticalAlignment="Center" Foreground="#71829D" FontSize="11"/>
+  </DockPanel>
+ </Grid>
+</mah:MetroWindow>

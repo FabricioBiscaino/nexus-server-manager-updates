@@ -1,0 +1,66 @@
+MODELO ORIGINAL DE PLUGIN PARA O NEXUS
+
+Este modelo foi criado do zero para voce cadastrar jogos distribuidos via SteamCMD.
+Nao baixa nem copia plugins de terceiros. Usa apenas os recursos ja incluidos no Nexus.
+Requer Nexus 1.0.12 ou superior.
+
+COMO USAR
+
+1. Abra jogo.json e preencha os dados reais do servidor dedicado do jogo.
+2. Execute Gerar-Plugin.cmd. Ele usa o PowerShell do Windows e nao acessa a internet.
+3. Abra a pasta pronto. Importe o ZIP Nexus.MeuJogo-1.0.0.zip em Plugins > Importar plugin.
+   Alternativa: copie a pasta pronto\MeuJogo.cs para a pasta plugins do Nexus e use Recarregar.
+4. O jogo aparece em Novo servidor. Voce nao precisa recompilar o Nexus.
+
+OS CAMPOS DO JSON
+
+codigo: identificador sem espacos, por exemplo MeuJogo. O gerador alinha nome da pasta,
+arquivo e classe automaticamente. Use outro codigo para criar um segundo plugin.
+nome: nome exibido na lista de jogos.
+autor / versao: seus dados e a versao do seu plugin.
+steamAppId: App ID do SERVIDOR DEDICADO. O valor 0 e apenas um marcador: a instalacao
+fica bloqueada ate voce colocar um App ID real. O ID do jogo comprado pode ser diferente.
+executavel: caminho relativo do executavel do servidor, por exemplo MeuServidor.exe ou
+Jogo\Binaries\Win64\Servidor.exe. Nao coloque D:\ ou outra pasta absoluta.
+porta / portaConsulta: portas padrao do jogo.
+maxJogadores / mapa: valores iniciais usados pelo Nexus.
+parametros: argumentos reais de inicio. {porta} e {consulta} sao substituidos pelos
+valores da instancia do servidor. A sintaxe -port= nao funciona em todos os jogos:
+ajuste conforme a documentacao do jogo. Outros argumentos sao passados como escritos.
+loginAnonimo: true quando o servidor pode ser baixado com login anonymous no SteamCMD.
+capturarConsole: true para programas que aceitam redirecionar a entrada e saida do console.
+comandoParar: comando normal de encerramento do jogo, por exemplo quit ou stop.
+
+O JSON NAO E CARREGADO DIRETAMENTE
+
+O Nexus atual carrega arquivos .cs. O JSON deste kit e a configuracao do GERADOR,
+que produz um .cs compativel. Para mudar os valores padrao, edite o JSON e gere novamente.
+Para servidores ja criados, ajuste tambem as configuracoes da instancia no Nexus.
+
+PADRAO DOS NOVOS PLUGINS
+
+O .cs gerado usa namespace Nexus.Plugins e a classe MeuJogo, formando
+Nexus.Plugins.MeuJogo. Os tipos de apoio ficam em Nexus e Nexus.Engine.
+O nome apresentado pelo modelo e Nexus.MeuJogo. Plugins antigos continuam compativeis.
+Ao publicar um plugin feito com este modelo, mantenha MinimumNexusVersion em 1.0.12
+ou superior; o gerador ja preenche esse requisito no metadata.json.
+
+LIMITES DO MODELO
+
+Ele e um ponto de partida para servidores Windows distribuidos por SteamCMD.
+O plugin e gerado localmente; os arquivos do servidor de jogo serao baixados pelo Nexus
+quando voce instalar o servidor. Nao sao incluidos jogos nem credenciais.
+Se o jogo exigir um INI, XML, OwnerId ou procedimento especial, adapte CreateServerCFG
+no arquivo Plugin.cs.modelo ou configure o jogo conforme sua documentacao. Nenhum
+formato universal de configuracao de jogos e presumido por este modelo.
+O modelo nao consulta automaticamente jogadores online; QueryMethod fica vazio.
+
+PUBLICAR NO SEU CATALOGO
+
+Copie o .cs gerado e LICENSE.txt para plugins/sources/<id>/ do seu repositorio e coloque
+o metadata.json gerado nessa mesma pasta. Rode plugins/tools/build_catalog.py e publique
+os arquivos resultantes. Aumente versao antes de publicar uma alteracao de um plugin.
+O metadata.json usa o mesmo formato do catalogo atual do Nexus.
+
+Voce pode alterar o codigo do modelo. O gerador substitui os arquivos gerados quando
+executado novamente; guarde alteracoes manuais em Plugin.cs.modelo ou no seu proprio fonte.

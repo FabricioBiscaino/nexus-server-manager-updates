@@ -1,0 +1,4 @@
+14 plugin SDK checks passed through the actual loader.
+30 updater checks passed.
+28 plugin catalog checks passed.
+Real game server installation/start was not exercised.

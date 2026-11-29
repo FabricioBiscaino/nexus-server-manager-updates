@@ -1,0 +1,31 @@
+PASS program file allowlist and data folders
+PASS successful replacement and preserved user data
+PASS manual restore also removes newly introduced program files
+PASS corrupt payload rejected before any replacement
+PASS locked destination rolls back earlier replacements
+PASS plan cannot target data or paths outside staging
+PASS incremental check skips unchanged files
+PASS new version comparison
+PASS manifest refuses duplicate files and external URLs
+PASS manifest refuses invalid hash product version and incomplete release
+PASS GitHub source persistence and default
+PASS legacy update source migrates while preserving preferences
+PASS renamed official sources migrate without enabling startup checks
+PASS official channel never accepts private repository asset URLs
+PASS public package size is used for download progress
+PASS schema two only accepts the selected public repository ZIP
+PASS old settings fetch the public feed without contacting the private repository
+PASS public ZIP stages verifies applies and preserves user data
+PASS public ZIP rejects a wrong hash or download size
+PASS Windows ZIP separators are normalized before path validation
+PASS public ZIP rejects traversal extra paths and case duplicates
+PASS public ZIP rejects missing files and incorrect per-file hashes
+PASS public ZIP verifies unchanged members but stages only changed files
+PASS legacy license transport resolves to the current filename
+PASS new package license can be updated and rolled back
+PASS download staging verifies executable and applies update
+PASS bad and interrupted downloads leave application untouched
+PASS cancellation never modifies installed files
+PASS tampered backup is rejected
+PASS XML plan round trip
+All 30 updater tests passed.
